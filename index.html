@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TOUBISSI - مشهد تمثيلي (40 ثانية)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -73,36 +73,51 @@
     </div>
 
     <div class="stage">
+      <div class="speaker-tag" id="speaker-tag">مروان</div>
       <div class="bubble" id="bubble"></div>
 
-      <svg class="character" id="character" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
-        <rect x="132" y="132" width="38" height="96" rx="14" fill="#111827"/>
-        <g class="leg leg-l"><rect x="76" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="70" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
-        <g class="leg leg-r"><rect x="116" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="112" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
-        <rect x="64" y="122" width="90" height="128" rx="28" fill="#0f294a"/>
-        <rect x="92" y="122" width="34" height="106" rx="8" fill="#f8fafc"/>
-        <g class="arm-r">
-          <rect x="142" y="134" width="22" height="74" rx="10" fill="#0f294a"/>
-          <circle cx="153" cy="212" r="10" fill="#d6a27c"/>
-        </g>
-        <g class="arm-l" id="arm-l">
-          <rect x="52" y="134" width="22" height="72" rx="10" fill="#0f294a"/>
-          <circle cx="63" cy="210" r="10" fill="#d6a27c"/>
-        </g>
-        <rect x="98" y="102" width="22" height="26" rx="8" fill="#c79069"/>
-        <ellipse cx="109" cy="68" rx="44" ry="48" fill="#d6a27c"/>
-        <path d="M64 62 Q64 16 109 16 Q154 16 154 62 Q144 42 109 42 Q74 42 64 62 Z" fill="#111827"/>
-        <circle cx="76" cy="36" r="14" fill="#111827"/>
-        <circle cx="98" cy="24" r="15" fill="#111827"/>
-        <circle cx="122" cy="24" r="15" fill="#111827"/>
-        <circle cx="142" cy="36" r="13" fill="#111827"/>
-        <path d="M74 84 Q109 112 144 84 Q138 112 109 114 Q80 112 74 84 Z" fill="rgba(17,24,39,0.22)"/>
-        <g class="eyes">
-          <circle cx="92" cy="66" r="4.5" fill="#0f172a"/>
-          <circle cx="126" cy="66" r="4.5" fill="#0f172a"/>
-        </g>
-        <path id="mouth-path" d="M98 92 Q109 84 120 92" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </svg>
+      <div class="cast">
+        <svg class="character" id="character" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+          <rect x="132" y="132" width="38" height="96" rx="14" fill="#111827"/>
+          <g class="leg leg-l"><rect x="76" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="70" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
+          <g class="leg leg-r"><rect x="116" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="112" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
+          <rect x="64" y="122" width="90" height="128" rx="28" fill="#0f294a"/>
+          <rect x="92" y="122" width="34" height="106" rx="8" fill="#f8fafc"/>
+          <g class="arm-r">
+            <rect x="142" y="134" width="22" height="74" rx="10" fill="#0f294a"/>
+            <circle cx="153" cy="212" r="10" fill="#d6a27c"/>
+          </g>
+          <g class="arm-l" id="arm-l">
+            <rect x="52" y="134" width="22" height="72" rx="10" fill="#0f294a"/>
+            <circle cx="63" cy="210" r="10" fill="#d6a27c"/>
+          </g>
+          <rect x="98" y="102" width="22" height="26" rx="8" fill="#c79069"/>
+          <ellipse cx="109" cy="68" rx="44" ry="48" fill="#d6a27c"/>
+          <path d="M64 62 Q64 16 109 16 Q154 16 154 62 Q144 42 109 42 Q74 42 64 62 Z" fill="#111827"/>
+          <circle cx="76" cy="36" r="14" fill="#111827"/>
+          <circle cx="98" cy="24" r="15" fill="#111827"/>
+          <circle cx="122" cy="24" r="15" fill="#111827"/>
+          <circle cx="142" cy="36" r="13" fill="#111827"/>
+          <path d="M74 84 Q109 112 144 84 Q138 112 109 114 Q80 112 74 84 Z" fill="rgba(17,24,39,0.22)"/>
+          <g class="eyes">
+            <circle cx="92" cy="66" r="4.5" fill="#0f172a"/>
+            <circle cx="126" cy="66" r="4.5" fill="#0f172a"/>
+          </g>
+          <path id="mouth-path" d="M98 92 Q109 84 120 92" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="friend" id="friend" viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="62" y="218" width="20" height="66" rx="8" fill="#334155"/>
+          <rect x="98" y="218" width="20" height="66" rx="8" fill="#334155"/>
+          <rect x="52" y="114" width="76" height="112" rx="24" fill="#115e59"/>
+          <rect x="90" y="96" width="18" height="22" rx="7" fill="#c68f68"/>
+          <ellipse cx="99" cy="64" rx="36" ry="40" fill="#d6a27c"/>
+          <path d="M64 56 Q99 16 134 56 Q124 38 99 38 Q74 38 64 56 Z" fill="#1e293b"/>
+          <circle cx="84" cy="62" r="4" fill="#0f172a"/>
+          <circle cx="114" cy="62" r="4" fill="#0f172a"/>
+          <path d="M88 82 Q99 90 110 82" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
 
       <div class="phone" id="phone">
         <div class="phone-screen">
@@ -124,6 +139,7 @@
     <footer class="controls" id="controls">
       <span id="step-label">00–06ث: الانتظار</span>
       <div class="btn-group">
+        <button type="button" id="voice-toggle" title="تشغيل/إيقاف الصوت">صوت: تشغيل</button>
         <button type="button" id="hide-ui">تصوير</button>
         <button type="button" id="replay">إعادة</button>
       </div>
