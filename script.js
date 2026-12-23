@@ -152,7 +152,7 @@ function runScene() {
       bus?.classList.remove("moving");
       dashes?.classList.remove("run");
       scene?.classList.remove("shake");
-    }, 3800));
+    }, 3200));
   }, 27000));
 
   // 34s - 40s
