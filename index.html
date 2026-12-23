@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOUBISSI - مشهد تمثيلي (40 ثانية)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="reel" id="scene">
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+    <header class="hud">
+      <div class="hud-left">
+        <span class="pill" id="line-pill">TOUBISSI • L10</span>
+        <div class="lines-switch" id="lines-switch">
+          <button type="button" class="line-btn active" data-line="L10" data-eta="5 د" data-crowd="متوسط" data-arrive-clock="08:26">L10</button>
+          <button type="button" class="line-btn" data-line="L20" data-eta="4 د" data-crowd="مريح" data-arrive-clock="08:25">L20</button>
+          <button type="button" class="line-btn" data-line="L30" data-eta="6 د" data-crowd="عامر" data-arrive-clock="08:28">L30</button>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span class="timer-pill" id="timer">00 / 40s</span>
+        <span class="clock" id="clock">08:15</span>
+      </div>
+    </header>
+
+    <div class="alert-banner" id="alert-banner">🔔 الطوبيس على بُعد 100 متر من المحطة!</div>
+
+    <div class="city-stage">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="skyline">
+        <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+        <div class="b b4"></div><div class="b b5"></div><div class="b b6"></div>
+      </div>
+
+      <div class="stop-sign">
+        <span class="sign-top">محطة الرباط</span>
+        <span class="sign-pole"></span>
+      </div>
+
+      <svg class="bus" id="bus" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="18" width="232" height="66" rx="14" fill="#0f766e" stroke="#5eead4" stroke-width="3"/>
+        <rect x="12" y="54" width="232" height="16" fill="#14b8a6"/>
+        <rect x="24" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+        <rect x="76" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+        <rect x="128" y="28" width="44" height="24" rx="4" fill="#e0f2fe"/>
+        <rect x="180" y="28" width="52" height="32" rx="6" fill="#bae6fd"/>
+        <rect x="26" y="58" width="90" height="12" rx="3" fill="#0b192c"/>
+        <text id="bus-line-text" x="71" y="68" text-anchor="middle" fill="#5eead4" font-size="9" font-weight="800">TOUBISSI L10</text>
+        <circle cx="238" cy="70" r="5" fill="#fde047"/>
+        <rect x="228" y="66" width="8" height="4" rx="2" fill="#f87171"/>
+        <g class="wheel w1">
+          <circle cx="62" cy="86" r="18" fill="#111827" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="62" cy="86" r="7" fill="#cbd5e1"/>
+          <line x1="62" y1="68" x2="62" y2="104" stroke="#475569" stroke-width="2"/>
+          <line x1="44" y1="86" x2="80" y2="86" stroke="#475569" stroke-width="2"/>
+        </g>
+        <g class="wheel w2">
+          <circle cx="192" cy="86" r="18" fill="#111827" stroke="#94a3b8" stroke-width="3"/>
+          <circle cx="192" cy="86" r="7" fill="#cbd5e1"/>
+          <line x1="192" y1="68" x2="192" y2="104" stroke="#475569" stroke-width="2"/>
+          <line x1="174" y1="86" x2="210" y2="86" stroke="#475569" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <div class="road"><div class="dashes" id="dashes"></div></div>
+    </div>
+
+    <div class="stage">
+      <div class="bubble" id="bubble"></div>
+
+      <svg class="character" id="character" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+        <rect x="132" y="132" width="38" height="96" rx="14" fill="#111827"/>
+        <g class="leg leg-l"><rect x="76" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="70" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
+        <g class="leg leg-r"><rect x="116" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="112" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
+        <rect x="64" y="122" width="90" height="128" rx="28" fill="#0f294a"/>
+        <rect x="92" y="122" width="34" height="106" rx="8" fill="#f8fafc"/>
+        <g class="arm-r">
+          <rect x="142" y="134" width="22" height="74" rx="10" fill="#0f294a"/>
+          <circle cx="153" cy="212" r="10" fill="#d6a27c"/>
+        </g>
+        <g class="arm-l" id="arm-l">
+          <rect x="52" y="134" width="22" height="72" rx="10" fill="#0f294a"/>
+          <circle cx="63" cy="210" r="10" fill="#d6a27c"/>
+        </g>
+        <rect x="98" y="102" width="22" height="26" rx="8" fill="#c79069"/>
+        <ellipse cx="109" cy="68" rx="44" ry="48" fill="#d6a27c"/>
+        <path d="M64 62 Q64 16 109 16 Q154 16 154 62 Q144 42 109 42 Q74 42 64 62 Z" fill="#111827"/>
+        <circle cx="76" cy="36" r="14" fill="#111827"/>
+        <circle cx="98" cy="24" r="15" fill="#111827"/>
+        <circle cx="122" cy="24" r="15" fill="#111827"/>
+        <circle cx="142" cy="36" r="13" fill="#111827"/>
+        <path d="M74 84 Q109 112 144 84 Q138 112 109 114 Q80 112 74 84 Z" fill="rgba(17,24,39,0.22)"/>
+        <g class="eyes">
+          <circle cx="92" cy="66" r="4.5" fill="#0f172a"/>
+          <circle cx="126" cy="66" r="4.5" fill="#0f172a"/>
+        </g>
+        <path id="mouth-path" d="M98 92 Q109 84 120 92" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="app-name" id="phone-line">TOUBISSI • L10</div>
+          <div class="eta" id="eta">باقي 5 د</div>
+          <div class="crowd" id="crowd">الازدحام: متوسط</div>
+          <div class="mini-bar"><span id="eta-bar"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="end-card" id="end-card">
+      <div class="end-badge">الرباط • سلا • تمارة</div>
+      <h2>TOUBISSI</h2>
+      <p>المركوب بين يديك</p>
+      <div class="end-cta">شوف خطك المباشر دابا</div>
+    </div>
+
+    <footer class="controls" id="controls">
+      <span id="step-label">00–06ث: الانتظار</span>
+      <div class="btn-group">
+        <button type="button" id="hide-ui">تصوير</button>
+        <button type="button" id="replay">إعادة</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
