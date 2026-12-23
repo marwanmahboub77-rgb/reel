@@ -2,7 +2,6 @@ const TOTAL_SEC = 40;
 let timers = [];
 let typeTimer = null;
 let tickInterval = null;
-let voiceEnabled = true;
 
 let currentLine = {
   code: "L10",
@@ -20,39 +19,6 @@ function clearAll() {
   timers = [];
   clearInterval(typeTimer);
   clearInterval(tickInterval);
-  try {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  } catch (_) {}
-}
-
-function beep(freq = 520, duration = 0.08) {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    if (ctx.state === "suspended") ctx.resume();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.frequency.value = freq;
-    gain.gain.value = 0.04;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + duration);
-  } catch (_) {}
-}
-
-function speakLine(text, pitch = 1.0) {
-  if (!voiceEnabled) return;
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "ar-MA";
-    utter.rate = 1.02;
-    utter.pitch = pitch;
-    window.speechSynthesis.speak(utter);
-  } catch (_) {}
 }
 
 function typeText(el, text, speed = 35) {
@@ -138,29 +104,21 @@ function runScene() {
   }, 250);
 
   // 0s - 6s
-  const l0 = "أوووف… هادي نص ساعة وأنا كنتسنى!";
-  typeText(bubble, l0);
-  speakLine(l0, 0.95);
+  typeText(bubble, "أوووف… هادي نص ساعة وأنا كنتسنى!");
   if (label) label.textContent = "00–06ث: الانتظار";
 
   // 6s - 13s
   timers.push(setTimeout(() => {
     if (clock) clock.textContent = "08:22";
-    beep(420, 0.07);
-    const l1 = "غادي نتعطل على الخدمة… فين غابر هاد الطوبيس؟";
-    typeText(bubble, l1);
-    speakLine(l1, 0.98);
+    typeText(bubble, "غادي نتعطل على الخدمة… فين غابر هاد الطوبيس؟");
     if (label) label.textContent = "06–13ث: القلق";
   }, 6000));
 
-  // 13s - 20s (حوار صاحبه)
+  // 13s - 20s
   timers.push(setTimeout(() => {
     if (clock) clock.textContent = "08:23";
     setSpeaker("friend");
-    beep(540, 0.07);
-    const l2 = "مالك معصّب؟ حل TOUBISSI وشوف الخط ديالك.";
-    typeText(bubble, l2);
-    speakLine(l2, 1.12);
+    typeText(bubble, "مالك معصّب؟ حل TOUBISSI وشوف الخط ديالك.");
     if (label) label.textContent = "13–20ث: نصيحة صاحبه";
   }, 13000));
 
@@ -172,10 +130,7 @@ function runScene() {
     if (eta) eta.textContent = `باقي ${currentLine.eta}`;
     if (crowd) crowd.textContent = `الازدحام: ${currentLine.crowd}`;
     if (etaBar) etaBar.style.width = "55%";
-    beep(660, 0.09);
-    const l3 = `آرا نشوف! الخط ${currentLine.code} ${currentLine.crowd} وباقي ليه ${currentLine.eta}.`;
-    typeText(bubble, l3);
-    speakLine(l3, 1.04);
+    typeText(bubble, `آرا نشوف! الخط ${currentLine.code} ${currentLine.crowd} وباقي ليه ${currentLine.eta}.`);
     if (label) label.textContent = "20–27ث: فتح TOUBISSI";
   }, 20000));
 
@@ -191,10 +146,7 @@ function runScene() {
     scene?.classList.add("shake");
     bus?.classList.add("arrive", "moving");
     dashes?.classList.add("run");
-    beep(880, 0.14);
-    const l4 = `يلاه وجد راسك، ها هو الطوبيس ${currentLine.code} وصل.`;
-    typeText(bubble, l4);
-    speakLine(l4, 1.14);
+    typeText(bubble, `يلاه وجد راسك، ها هو الطوبيس ${currentLine.code} وصل.`);
     if (label) label.textContent = "27–34ث: وصول الطوبيس";
     timers.push(setTimeout(() => {
       bus?.classList.remove("moving");
@@ -207,8 +159,6 @@ function runScene() {
   timers.push(setTimeout(() => {
     alertBanner?.classList.remove("show");
     endCard?.classList.add("show");
-    beep(740, 0.12);
-    speakLine("TOUBISSI، المركوب بين يديك.", 1.0);
     if (label) label.textContent = "34–40ث: الختام";
   }, 34000));
 }
@@ -226,17 +176,6 @@ window.addEventListener("DOMContentLoaded", () => {
       };
       runScene();
     });
-  });
-
-  const voiceBtn = $("voice-toggle");
-  voiceBtn?.classList.toggle("active", voiceEnabled);
-  voiceBtn?.addEventListener("click", () => {
-    voiceEnabled = !voiceEnabled;
-    voiceBtn.textContent = voiceEnabled ? "صوت: تشغيل" : "صوت: إيقاف";
-    voiceBtn.classList.toggle("active", voiceEnabled);
-    if (!voiceEnabled && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
   });
 
   runScene();
