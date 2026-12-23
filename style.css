@@ -117,7 +117,7 @@ body {
 
 .city-stage {
   position: relative;
-  height: clamp(170px, 27vh, 260px);
+  height: clamp(185px, 28vh, 270px);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -194,12 +194,12 @@ body {
 .bus {
   position: absolute;
   bottom: 20px;
-  left: -60%;
-  width: min(52%, 250px);
+  left: -65%;
+  width: min(58%, 275px);
   z-index: 4;
   transition: left 4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.bus.arrive { left: 22%; }
+.bus.arrive { left: 20%; }
 .bus.moving .wheel { transform-box: fill-box; transform-origin: center; animation: spin 0.6s linear infinite; }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -210,8 +210,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 12px clamp(10px, 2vh, 18px);
-  gap: 8px;
+  padding: 0 12px clamp(14px, 2.5vh, 24px);
+  gap: 10px;
   position: relative;
 }
 
@@ -229,12 +229,12 @@ body {
   background: #ffffff;
   color: #0f172a;
   font-weight: 800;
-  font-size: clamp(15px, 4.2vw, 20px);
-  padding: 12px 16px;
+  font-size: clamp(16px, 4.4vw, 22px);
+  padding: 13px 18px;
   border-radius: 18px;
-  width: 94%;
-  max-width: 460px;
-  min-height: 56px;
+  width: 95%;
+  max-width: 475px;
+  min-height: 58px;
   display: grid;
   place-items: center;
   text-align: center;
@@ -252,29 +252,30 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 8px;
+  gap: 0;
 }
 
 .character {
-  width: min(44%, 210px);
+  width: min(46%, 220px);
   height: auto;
+  transform: translateX(-14px);
   animation: breathe 2.8s ease-in-out infinite;
 }
 .friend {
-  width: min(34%, 165px);
+  width: min(36%, 172px);
   height: auto;
-  opacity: 0.72;
-  transform: scale(0.95);
+  opacity: 0.78;
+  transform: translateX(14px) scale(0.96);
   transition: all 0.35s ease;
 }
 .friend.speaking {
   opacity: 1;
-  transform: scale(1.03) translateY(-6px);
+  transform: translateX(14px) scale(1.03) translateY(-6px);
 }
-@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes breathe { 0%, 100% { transform: translateX(-14px) translateY(0); } 50% { transform: translateX(-14px) translateY(-4px); } }
 
 .character.hop { animation: hop 0.6s ease 2; }
-@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes hop { 0%, 100% { transform: translateX(-14px) translateY(0); } 50% { transform: translateX(-14px) translateY(-18px); } }
 
 .eyes { transform-origin: 109px 66px; animation: blink 4s infinite; }
 @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
@@ -284,8 +285,8 @@ body {
 
 .phone {
   position: absolute;
-  left: 6%;
-  bottom: clamp(95px, 16vh, 145px);
+  left: 5%;
+  bottom: clamp(110px, 18vh, 165px);
   width: min(26%, 124px);
   aspect-ratio: 2 / 3;
   background: #090d16;
@@ -350,15 +351,14 @@ body {
 .controls.hidden { display: none; }
 .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
 #step-label { font-weight: 700; color: #cbd5e1; font-size: clamp(11px, 3vw, 13px); }
-#replay, #hide-ui, #voice-toggle {
+#replay, #hide-ui {
   background: #14b8a6;
   color: #042f2e;
   border: none;
-  padding: 7px 11px;
+  padding: 7px 12px;
   border-radius: 10px;
   font-weight: 800;
   font-size: clamp(11px, 2.9vw, 13px);
   cursor: pointer;
 }
-#hide-ui, #voice-toggle { background: rgba(255,255,255,0.16); color: #fff; }
-#voice-toggle.active { background: #5eead4; color: #042f2e; }
+#hide-ui { background: rgba(255,255,255,0.16); color: #fff; }
