@@ -77,6 +77,18 @@
       <div class="bubble" id="bubble"></div>
 
       <div class="cast">
+        <svg class="friend" id="friend" viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="62" y="218" width="20" height="66" rx="8" fill="#334155"/>
+          <rect x="98" y="218" width="20" height="66" rx="8" fill="#334155"/>
+          <rect x="52" y="114" width="76" height="112" rx="24" fill="#115e59"/>
+          <rect x="90" y="96" width="18" height="22" rx="7" fill="#c68f68"/>
+          <ellipse cx="99" cy="64" rx="36" ry="40" fill="#d6a27c"/>
+          <path d="M64 56 Q99 16 134 56 Q124 38 99 38 Q74 38 64 56 Z" fill="#1e293b"/>
+          <circle cx="84" cy="62" r="4" fill="#0f172a"/>
+          <circle cx="114" cy="62" r="4" fill="#0f172a"/>
+          <path d="M88 82 Q99 90 110 82" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+
         <svg class="character" id="character" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
           <rect x="132" y="132" width="38" height="96" rx="14" fill="#111827"/>
           <g class="leg leg-l"><rect x="76" y="242" width="26" height="72" rx="10" fill="#1e293b"/><rect x="70" y="302" width="38" height="16" rx="7" fill="#0f172a"/></g>
@@ -105,18 +117,6 @@
           </g>
           <path id="mouth-path" d="M98 92 Q109 84 120 92" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </svg>
-
-        <svg class="friend" id="friend" viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg">
-          <rect x="62" y="218" width="20" height="66" rx="8" fill="#334155"/>
-          <rect x="98" y="218" width="20" height="66" rx="8" fill="#334155"/>
-          <rect x="52" y="114" width="76" height="112" rx="24" fill="#115e59"/>
-          <rect x="90" y="96" width="18" height="22" rx="7" fill="#c68f68"/>
-          <ellipse cx="99" cy="64" rx="36" ry="40" fill="#d6a27c"/>
-          <path d="M64 56 Q99 16 134 56 Q124 38 99 38 Q74 38 64 56 Z" fill="#1e293b"/>
-          <circle cx="84" cy="62" r="4" fill="#0f172a"/>
-          <circle cx="114" cy="62" r="4" fill="#0f172a"/>
-          <path d="M88 82 Q99 90 110 82" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
       </div>
 
       <div class="phone" id="phone">
@@ -139,7 +139,6 @@
     <footer class="controls" id="controls">
       <span id="step-label">00–06ث: الانتظار</span>
       <div class="btn-group">
-        <button type="button" id="voice-toggle" title="تشغيل/إيقاف الصوت">صوت: تشغيل</button>
         <button type="button" id="hide-ui">تصوير</button>
         <button type="button" id="replay">إعادة</button>
       </div>
